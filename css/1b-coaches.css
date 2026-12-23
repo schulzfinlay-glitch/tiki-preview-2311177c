@@ -1,0 +1,25 @@
+/* Coaches (surf page). A photograph off the left edge, what each coach teaches set as a plain stack of type beside it.
+   A coach with a photo gets a small print; one without simply has no picture, so nothing looks missing. */
+.coaches{background:var(--tt-sand);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(36px,6vw,96px);align-items:stretch;padding-right:var(--pad)}
+.coaches-ph{margin:0;min-height:clamp(560px,56vw,820px)}
+.coaches-ph img{width:100%;height:100%;object-fit:cover;object-position:39% 50%}
+.coaches-copy{align-self:center;padding:clamp(64px,7vw,110px) 0}
+.coaches h2{font-size:var(--t4)}
+.coaches .lede{margin-top:1.1em}
+.coaches-list{list-style:none;padding:0;margin:clamp(32px,3.6vw,56px) 0 0;display:grid;gap:clamp(18px,1.8vw,28px)}
+.coach{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center}
+.coach-teaches{font-family:var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-style:italic;font-weight:500;font-size:var(--t6);line-height:1.05;letter-spacing:-.02em}
+.coach-who{grid-column:1;margin-top:.35em}
+.coach-who b{font-weight:700}
+.coach-book{grid-column:1;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 1rem/1.3 var(--tt-font-text);text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+.coach-book:hover{text-decoration-thickness:2px}
+.coach-photo{grid-column:2;grid-row:1/4;margin:0;width:88px}
+.coach-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.coaches-note{margin-top:clamp(28px,3vw,44px);font-weight:600}
+.coaches-empty .btn{margin-top:28px}
+@media (max-width:860px){
+  .coaches{display:block;padding:0}
+  .coaches-ph{min-height:0}
+  .coaches-ph img{height:auto;aspect-ratio:6/5}
+  .coaches-copy{padding:48px var(--pad) 72px}
+}

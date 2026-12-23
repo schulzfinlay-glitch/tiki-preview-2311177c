@@ -1,0 +1,56 @@
+/* Contact: three big buttons, then the map. --s is the map's scale in px per metre; --px and --py are where Tiki Tani sits. */
+.ct{padding-bottom:clamp(24px,2.6vw,40px)}
+.ct-big{list-style:none;padding:0;margin-top:clamp(18px,2.4vw,34px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ct-big :is(a,button){display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;height:100%;min-height:clamp(84px,9vw,136px);padding:16px clamp(18px,2vw,28px);border:2px solid var(--tt-ink);border-radius:var(--tt-radius);background:var(--tt-paper);text-align:left;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.ct-big :is(a,button):hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--tt-ink)}
+.ct-big b{font:800 clamp(1.55rem,1.2rem + 1.3vw,2.3rem)/1.02 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+.ct-big .is-go{background:var(--tt-orange);color:var(--tt-on-orange)}
+.ct-big .is-wa{background:var(--tt-mint)}
+.ct-map{--s:.62;--px:56%;--py:52%;height:clamp(300px,46vw,470px);overflow:clip;border-block:2px solid var(--tt-ink);background:var(--tt-sea)}
+.ct-land{position:absolute;inset:0;background:var(--tt-paper);overflow:hidden}
+.ct-chart{position:absolute;width:calc(5000px * var(--s));height:calc(4600px * var(--s));left:calc(var(--px) - 2700px * var(--s));top:calc(var(--py) - 2100px * var(--s));fill:none;stroke:var(--tt-ink);stroke-linejoin:round;stroke-linecap:round}
+.ct-chart path{vector-effect:non-scaling-stroke}
+.cc-sea{fill:var(--tt-sea);stroke:none}
+.cc-beach{fill:var(--tt-sand);stroke:none}
+.cc-water{stroke-width:1;stroke-dasharray:16 10}
+.cc-water-0{opacity:.42}.cc-water-1{opacity:.3}.cc-water-2{opacity:.2}.cc-water-3{opacity:.12}
+.cc-river{stroke-width:3;stroke:color-mix(in srgb,var(--tt-sea) 70%,var(--tt-ink) 30%);opacity:.55}
+.cc-small{stroke-width:1;opacity:.24}
+.cc-main{stroke-width:2.25;opacity:.72}
+.cc-coast{stroke-width:2}
+.cc-route{stroke:var(--tt-orange);stroke-width:6;stroke-linejoin:round}
+.cc-guide{stroke:none}
+.cc-text{fill:var(--tt-ink);stroke:var(--tt-paper);stroke-width:5px;paint-order:stroke;vector-effect:non-scaling-stroke}
+.cc-text text{vector-effect:non-scaling-stroke}
+.cc-road{font:600 calc(14px / var(--s)) var(--tt-font-text)}
+.cc-place{font:italic 600 calc(27px / var(--s)) var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.01em}
+
+/* the mark: orange, ringed in ink, with the name on a painted board */
+.ct-pin{position:absolute;left:var(--px);top:var(--py);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--tt-orange);border:3px solid var(--tt-ink)}
+.ct-pin span{position:absolute;right:26px;bottom:14px;padding:.36em .55em .42em;background:var(--tt-ink);color:var(--tt-paper);font:italic 600 clamp(1.3rem,1rem + 1vw,1.9rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;white-space:nowrap;rotate:-3deg}
+.ct-scale{position:absolute;right:var(--pad);bottom:22px;width:calc(200px * var(--s));border:solid var(--tt-ink);border-width:0 2px 2px;height:9px}
+.ct-scale span{position:absolute;right:0;bottom:12px;font:600 .8rem/1 var(--tt-font-text);white-space:nowrap}
+.ct-credit{position:absolute;right:calc(var(--pad) + 200px * var(--s) + 24px);bottom:4px;font-size:.75rem;line-height:1}
+.ct-credit a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.ct-credit a:hover{text-decoration:underline}
+
+.ct-live{position:absolute;inset:0;z-index:1;background:var(--tt-sea)}
+.ct-live iframe{display:block;width:100%;height:100%;border:0}
+.ct-show{position:absolute;z-index:2;left:var(--pad);bottom:20px;background:var(--tt-paper)}
+.ct-map.is-live .ct-show{bottom:34px}
+.ct-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:start}
+.ct-steps{list-style:none;padding:0;margin-top:14px}
+.ct-steps li{padding:13px 0;border-top:1px solid var(--tt-line);font:500 clamp(1.25rem,1rem + 1vw,1.85rem)/1.15 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.012em}
+.ct-two .facts a,.ct-about-p a{display:inline-block;padding:10px 0;margin:-10px 0;font-weight:700}
+.ct-about-p{margin:.6em 0 1.1em;max-width:56ch}
+@media (prefers-reduced-motion:no-preference){.cc-route{stroke-dasharray:1;animation:ct-draw 1.6s .35s var(--ease) both}@keyframes ct-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media (max-width:1199.98px){.cc-far{display:none}}
+@media (max-width:860px){.ct-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:759.98px){
+  .ct-big{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ct-map{--s:.4;--px:62%;--py:40%;height:330px}
+  .cc-wide{display:none}.cc-road{font-size:calc(12px / var(--s))}
+  .ct-show{bottom:56px}.ct-map.is-live .ct-show{bottom:56px}
+  .ct-credit{left:var(--pad);right:auto}
+}
+.ct-while{margin-top:20px}

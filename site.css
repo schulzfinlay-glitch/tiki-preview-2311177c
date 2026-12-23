@@ -1,0 +1,68 @@
+/* Tiki Tani: base. Tokens, type, buttons, stage, shared pieces. Section styles live in css/<section>.css.
+   Colours are sampled from their own photos and logo. */
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken";src:url("fonts/hanken.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --tt-haze:#E4E0CB; --tt-sea:#D6DBCF; --tt-sand:#E9D9B4; --tt-wet-sand:#C7A372; --tt-paper:#F4EAD2;
+  --tt-ink:#14241B; --tt-dark:#1E1510; --tt-night:#0F1B15;
+  --tt-mint:#A9DDB0; --tt-orange:#E8501E; --tt-on-orange:#0F1B15; --tt-orange-word:#D94412; --tt-line:rgba(20,36,27,.18);
+  --tt-font-display:"Fraunces",Georgia,serif; --tt-font-text:"Hanken",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --tt-radius:4px; --pad:clamp(20px,4.4vw,72px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font:400 clamp(1rem,.94rem + .28vw,1.16rem)/1.55 var(--tt-font-text);color:var(--tt-ink);background:var(--tt-haze);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+picture>source{display:none} /* or it takes a grid cell of its own when the picture is display:contents */
+a{color:inherit;text-underline-offset:.22em}
+button{font:inherit;color:inherit}
+section{position:relative}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--tt-paper);padding:12px 16px}
+/* the ring is ink on light ground, mint on dark (orange on haze, sea or mint is under 3:1) */
+:focus-visible{outline:3px solid var(--tt-ink);outline-offset:3px}
+:where([data-theme]) :focus-visible{outline-color:var(--tt-mint)}
+#grab:focus-visible{outline-color:var(--tt-paper);box-shadow:0 0 0 3px var(--tt-ink)}
+sup{font-size:.6em;line-height:0}
+/* display type: Fraunces, soft and wonky, heavy. Their poster lettering. */
+.display,h1,h2,.chapter-word{font-family:var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;letter-spacing:-.025em;line-height:.98}
+h1{font-size:clamp(2rem,1.2rem + 3.3vw,4.1rem);font-weight:700}
+h2{font-size:clamp(2.1rem,1.2rem + 4.2vw,5rem);text-wrap:balance}
+.lede{font-size:clamp(1.08rem,1rem + .5vw,1.42rem);line-height:1.45;max-width:31ch}
+.fine{font-size:.84rem;opacity:.72;max-width:52ch}
+.script{font:italic 500 1.1rem/1.2 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1}
+/* buttons: painted sign boards, never pills */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.7em 1.25em;border:2px solid currentColor;border-radius:var(--tt-radius);background:none;font:700 .92rem/1 var(--tt-font-text);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 currentColor}
+.btn:active{transform:none;box-shadow:none}
+.btn-go{background:var(--tt-orange);border-color:var(--tt-ink);color:var(--tt-on-orange)} /* near-black on orange is 4.7:1; white is 3.7 and fails */
+.btn-go:hover{box-shadow:4px 4px 0 var(--tt-ink)}
+[data-theme] .btn-go{border-color:var(--tt-orange)}[data-theme] .btn-go:hover{box-shadow:4px 4px 0 var(--tt-paper)}
+.btn-lg{min-height:56px;padding:.9em 1.5em;font-size:.98rem}
+/* the 3D board stage (js/board/) */
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#grab{position:fixed;z-index:6;cursor:grab;touch-action:pan-y}
+#grab:active{cursor:grabbing}
+.no-webgl #stage,.no-webgl #grab{display:none}
+/* the board arrives after the first photo: fade it in, and keep its handle out of the way until it is there */
+.js #stage{opacity:0;transition:opacity .5s linear}.js.board-ready #stage{opacity:1}
+html:not(.board-ready) #grab{visibility:hidden}
+.pic{display:contents} /* build.mjs wraps a picture in this when it has a lighter .avif copy */
+.slot{pointer-events:none}
+.slot img[data-poster]{width:100%;height:100%;object-fit:contain}
+.debug-slots .slot{outline:2px dashed var(--tt-orange);outline-offset:-2px;background:rgba(232,80,30,.08)}
+/* chapter word: Indonesian time of day at display scale, with a small English gloss */
+.chapter{display:flex;align-items:baseline;gap:clamp(12px,1.6vw,24px);padding:0 var(--pad);margin-bottom:clamp(28px,4vw,64px)}
+.chapter-word{font-size:clamp(4rem,2rem + 11vw,13rem);font-style:italic;font-weight:500;line-height:.82;color:var(--tt-orange-word)} /* a shade deeper on light ground: 3:1 */
+:where([data-theme]) .chapter-word{color:var(--tt-orange)}
+.chapter-gloss{font:600 .8rem/1 var(--tt-font-text);letter-spacing:.16em;text-transform:uppercase}
+.ph{position:relative}.ph img{width:100%;border-radius:2px}
+.ph figcaption{margin-top:.7em}
+/* only once a script is there to bring them in: without one, everything simply shows */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js #stage{transition:none}.btn{transition:none}}
+[hidden]{display:none!important}
+/* no JavaScript: build.mjs puts a WhatsApp link in place of every button that needs a script */
+html:not(.js) :is(button,[data-needs-js]){display:none!important}
+html:not(.js) noscript{display:contents}

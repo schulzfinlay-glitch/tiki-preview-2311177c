@@ -1,0 +1,104 @@
+/* 0. Hero: you arrive in the hazy sky of their own photograph and walk down the sand.
+   A poster: one small line top left, hours top right, the name edge to edge low in the sky with the board
+   standing in the gap between the two words, the palms coming up under it.
+   --full is the height of the uncropped photo; the served files are crops of it, and every position on the
+   beach is written as a fraction of --full so photo, cut-out and words stay in register. */
+.hero{
+  --bar:92px;
+  --fs:min(17.2vw,40svh);           /* the wordmark; every position below is tied to it */
+  --word-top:31svh;
+  --full:124.4vw;                   /* walk-2000.jpg is 2000 x 2488 */
+  --cut:.10;                        /* the crop starts 10% down it */
+  --zero:5svh;                      /* where the top of the uncropped photo would sit */
+  padding-top:calc(var(--zero) + var(--cut) * var(--full));
+  background:linear-gradient(var(--tt-haze) 0 62%,var(--tt-wet-sand) 62%);
+  color:var(--tt-ink);
+  overflow-x:clip;
+}
+
+/* plane 1: the photo. Its own sky melts into the haze, its foot into the wet sand the next section starts from. */
+.hero-plate{position:relative}
+.hero-photo img{
+  width:100%;height:auto;aspect-ratio:2000/1990;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 90%,transparent 99.5%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 90%,transparent 99.5%);
+}
+
+/* plane 2: the name. Two words pushed to the edges; the board stands between them. */
+.hero-word{
+  position:absolute;left:0;right:0;top:var(--word-top);z-index:1;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:0 calc(var(--pad) - .03em);
+  font-family:var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;
+  font-size:var(--fs);line-height:.8;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;
+  color:var(--tt-ink);pointer-events:none;will-change:transform;
+}
+.hero-word span{display:block}
+
+/* plane 3: the land, registered exactly on the photo */
+.hero-people{position:absolute;left:0;right:0;top:calc(var(--zero) + .23 * var(--full));z-index:2;pointer-events:none}
+.hero-people img{width:100%;height:auto;aspect-ratio:2000/821}
+
+/* plane 4: the board. Stands in the gap between the words, which is left of centre because TANI is wider than TIKI. */
+.hero-slot{
+  position:absolute;top:12svh;height:80svh;width:24svh;
+  left:calc(50% - .203 * var(--fs) - 12svh + 1.4vw);
+}
+
+/* and its second stand, out in the right margin beside the walkers */
+.hero-slot2{position:absolute;top:calc(var(--zero) + .47 * var(--full));height:calc(.22 * var(--full));right:-1vw;width:14vw}
+
+/* plane 5: copy, at 1x, above the board */
+.hero-copy,.hero-cta,.hero-walk{position:absolute;z-index:7}
+.hero-copy{
+  left:var(--pad);right:var(--pad);top:calc(var(--bar) + 4svh);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+}
+.hero h1{font-size:clamp(1.5rem,.9rem + 1.5vw,2.25rem);font-weight:700;line-height:1.04;letter-spacing:-.02em;max-width:17em}
+.hero h1 span{display:block}
+.hero-open{font:600 1rem/1.3 var(--tt-font-text);letter-spacing:.01em;text-align:right}
+.hero-cta{
+  left:var(--pad);top:calc(var(--word-top) + .8 * var(--fs) + 5svh);
+  display:flex;flex-wrap:wrap;gap:12px;will-change:transform;
+}
+/* second sign board: painted paper, so it holds over sky, palms or letters */
+.hero .btn-line{background:var(--tt-paper);border-color:var(--tt-ink);color:var(--tt-ink)}
+.hero .btn:active{transform:scale(.97)}
+
+/* their welcome, written on the sand beside the walkers */
+.hero-walk{
+  top:calc(var(--zero) + .805 * var(--full));left:var(--pad);
+  font-size:clamp(1.5rem,1rem + 1.4vw,2.2rem);line-height:1.08;
+  rotate:-3deg;
+}
+.hero-walk span{display:block}
+
+/* phone: its own composition. Line at the top, the name stacked on two lines, the board right of centre
+   in front of the letters, the two sign boards under the name by the thumb, then the beach. */
+@media (max-width:760px){
+  .hero{--bar:60px;--fs:32vw;--word-top:max(25svh,178px);--full:225.1vw;--cut:.14;--zero:33svh}
+  .hero-photo img{aspect-ratio:900/1499}
+  .hero-people{top:calc(var(--zero) + .28 * var(--full))}
+  .hero-people img{aspect-ratio:900/1094}
+  /* both lines set to the full width (TIKI larger), so the two final I's stack at the right edge: the board stands there, in front of them */
+  .hero-word{display:block;line-height:.83;padding:0 calc(var(--pad) - .04em);padding-right:0}
+  .hero-word span:first-child{font-size:1.2em;line-height:.8}
+  .hero-slot{top:24svh;height:62svh;width:22vw;left:auto;right:0}
+  .hero-copy{display:block;top:calc(var(--bar) + 2svh)}
+  .hero h1{font-size:min(1.42rem,5.6vw);max-width:none}
+  .hero-open{text-align:left;margin-top:8px}
+  .hero-cta{top:calc(var(--word-top) + 1.84 * var(--fs) + 2.4svh);flex-direction:column;align-items:flex-start;gap:10px}
+  .hero-cta .btn{min-height:52px;padding:.8em 1.1em;font-size:.9rem}
+  .hero-walk{top:calc(var(--zero) + .785 * var(--full));font-size:1.5rem}
+  .hero-slot2{right:-6vw;width:22vw;top:calc(var(--zero) + .5 * var(--full))}
+}
+
+/* tablet, upright: the name sits clear of the palms and the board's nose comes up through the gap between the two words */
+@media (min-width:761px) and (max-width:1000px) and (orientation:portrait){
+  .hero{--word-top:21svh;--zero:13svh}
+  .hero-slot{top:18svh}
+  .hero-slot2{display:none}
+  .hero-cta{flex-direction:column;align-items:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){ .hero-word,.hero-cta{will-change:auto;transform:none !important} }

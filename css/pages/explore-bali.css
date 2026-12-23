@@ -1,0 +1,114 @@
+/* Explore Bali. One map, the list that drives it, then three short parts. Prefix: xb. */
+
+/* ---- the map and the list ---- */
+.xb-top{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);background:var(--tt-sea)}
+.xb-head,.xb-pane{grid-area:1/1;position:sticky;top:0;height:100svh;min-height:600px}
+.xb-head{z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(28px,5vh,56px) var(--pad);pointer-events:none;transition:opacity .35s var(--ease)}
+.xb-head h1{max-width:9ch!important}
+.xb-head p{margin-top:.7em;max-width:26ch;font-weight:600}
+.xb-top.is-away .xb-head{opacity:0}
+.xb-map{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.is-drag .xb-map{cursor:grabbing}
+.xb-svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--tt-ink)}
+.xb-svg *{vector-effect:non-scaling-stroke}
+.xb-land{fill:var(--tt-paper);stroke-width:1.5;stroke-linejoin:round}
+.xb-fill{stroke:none}
+.xb-coast{stroke-width:1.5;stroke-linejoin:round}
+.xb-river{stroke-width:1;stroke:#9DB3A2;stroke-linejoin:round}
+.xb-lake{fill:var(--tt-sea);stroke-width:1}
+.xb-rings{stroke-width:1;stroke-dasharray:2 6;opacity:.42}
+.xb-dot{fill:var(--tt-ink);stroke:none}.xb-dot.is-home{fill:var(--tt-orange)}
+.xb-way{stroke:var(--tt-orange);stroke-width:2.5;opacity:0}.xb-way.on{opacity:1}
+
+.xb-marks{position:absolute;inset:0;pointer-events:none}
+.xb-marks>*{position:absolute;left:0;top:0;will-change:transform}
+.xb-mark{width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
+.xb-mark i{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--tt-ink);border:2px solid var(--tt-paper);transition:scale .2s var(--ease),background .2s}
+.xb-mark span{position:absolute;white-space:nowrap;padding:2px 3px;font:600 .82rem/1.2 var(--tt-font-text);transition:opacity .2s}
+/* a name that runs over a coast, a river or the lake keeps its own clear edge, as on a printed chart */
+.xb-mark span,.xb-ringtag{-webkit-text-stroke:5px var(--tt-paper);paint-order:stroke fill;stroke-linejoin:round}
+.xb-ringtag{-webkit-text-stroke-color:var(--tt-sea)}
+.xb-mark[data-side=e] span{left:33px;top:50%;translate:0 -50%}
+.xb-mark[data-side=w] span{right:33px;top:50%;translate:0 -50%}
+.xb-mark[data-side=n] span{bottom:33px;left:50%;translate:-50% 0}
+.xb-mark[data-side=s] span{top:33px;left:50%;translate:-50% 0}
+.xb-mark[data-side=none] span{opacity:0}
+.xb-mark.is-group i{width:19px;height:19px;margin:-9.5px;background:var(--tt-paper);border:2px solid var(--tt-ink);box-shadow:inset 0 0 0 3px var(--tt-paper),inset 0 0 0 9px var(--tt-ink)}
+.xb-mark.is-home{z-index:2}
+.xb-mark.is-home i{width:20px;height:20px;margin:-10px;background:var(--tt-orange);border-color:var(--tt-ink)}
+.xb-mark.is-home span{font:italic 600 1.25rem/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1}
+.xb-mark.is-hot,.xb-mark.is-on{z-index:4}
+.xb-mark.is-hot i,.xb-mark.is-on i{background:var(--tt-orange);border-color:var(--tt-ink);scale:1.35}
+.xb-mark.is-home.is-hot i,.xb-mark.is-home.is-on i{scale:1.15}
+.xb-mark.is-on:not(.is-home) span{font-weight:700;font-size:1rem}
+.xb-mark.is-hot[data-side=none] span{opacity:1;left:33px;top:50%;translate:0 -50%;background:var(--tt-paper)}
+.xb-mark:focus-visible{outline-offset:-6px;border-radius:50%}
+.is-moving .xb-mark:not(.is-home,.is-on) span,.is-moving .xb-km,.is-moving .xb-ringtag{opacity:0}
+.xb-km{translate:-50% -50%;padding:.3em .5em;background:var(--tt-orange);color:var(--tt-on-orange);font:700 1.2rem/1 var(--tt-font-text);white-space:nowrap;transition:opacity .2s}
+.xb-ringtag{translate:-50% -50%;padding:0 4px;font:600 .75rem/1.2 var(--tt-font-text);opacity:.8;white-space:nowrap;transition:opacity .2s}
+.xb-ringtag.off{opacity:0}
+
+.xb-credit{position:absolute;right:12px;bottom:6px;z-index:4;font-size:.75rem;opacity:.8}
+.xb-credit a{display:inline-block;padding:6px 0}
+.xb-tools{position:absolute;right:12px;bottom:44px;z-index:5;display:flex}
+.xb-tools button{min-width:46px;height:46px;margin-left:-2px;padding:0;border:2px solid var(--tt-ink);background:var(--tt-paper);display:grid;place-items:center;font:700 .88rem/1 var(--tt-font-text);cursor:pointer}
+.xb-tools .xb-all{padding:0 14px}
+.xb-tools button:hover{background:var(--tt-ink);color:var(--tt-paper)}
+.xb-tools svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+
+.xb-list{grid-column:2;padding:calc(var(--bar-h,68px) + 52px) var(--pad) clamp(56px,8vh,96px) clamp(24px,2.8vw,44px);border-left:1.5px solid var(--tt-ink);position:relative;z-index:4}
+.xb-list h2{font-size:var(--t5);line-height:1}
+.xb-how{margin-top:.9em;max-width:38ch}
+.xb-feel{margin-top:clamp(24px,3vh,36px)}
+.xb-feel>p{font-weight:600}
+.xb-feel>div{display:flex;flex-wrap:wrap;gap:0 1.1em}
+.xb-feel button{min-height:44px;padding:0;border:0;background:none;font:italic 500 1.35rem/1.2 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:var(--tt-line)}
+.xb-feel button:hover{text-decoration-color:currentColor}
+.xb-feel button[aria-pressed=true]{font-weight:700;text-decoration-color:var(--tt-orange);text-decoration-thickness:4px}
+.xb-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.xb-rows{list-style:none;padding:0;margin-top:clamp(18px,2.4vh,28px);border-top:1.5px solid var(--tt-ink)}
+.xb-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:20px 0 12px;border-bottom:1px solid var(--tt-line);scroll-margin-top:14px}
+.is-live .xb-row{cursor:pointer}
+.xb-row h3{font:700 var(--t7)/1.1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.015em}
+.xb-name{display:inline-block;padding:9px 0;margin:-9px 0;text-decoration:none}
+.xb-row:hover .xb-name,.xb-name:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--tt-orange)}
+.xb-far{font-variant-numeric:tabular-nums;padding-top:.22em;white-space:nowrap}
+.xb-kind{grid-column:1/-1;font-size:.94rem;margin-top:.2em;opacity:.78}
+.xb-kind b{white-space:nowrap}
+.xb-note{grid-column:1/-1;margin-top:.6em;max-width:46ch}
+.xb-out{grid-column:1/-1}
+.xb-out a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:600}
+.xb-row::before{content:"";position:absolute;left:calc(clamp(24px,2.8vw,44px)*-1);top:-1px;bottom:-1px;width:0;background:var(--tt-orange);transition:width .2s var(--ease)}
+.xb-row.is-on::before{width:10px}
+.xb-ask{padding-top:clamp(32px,5vh,52px)}
+.xb-ask .script{font-size:1.5rem;margin-bottom:.8em}
+
+/* once a script is there, a place shows one line until you pick it */
+.is-live .xb-row{padding:9px 0 8px}
+.is-live .xb-row:not(.is-on) :is(.xb-note,.xb-out){display:none}
+.xb-row h3{font-size:1.18rem}
+.xb-kind{margin-top:0}
+/* ---- before you go ---- */
+.xb-after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,96px)}
+.xb-polite ul{padding-left:1.1em;margin-top:12px}.xb-polite li{margin-bottom:.55em}.xb-polite li::marker{color:var(--tt-orange)}
+.xb-levy{margin-top:18px;padding-top:14px;border-top:2px solid var(--tt-ink)}
+.xb-levy a,.xb-help a{font-weight:700}
+
+@media (max-width:900px){
+  .xb-top{display:block}
+  .xb-head{position:relative;height:auto;min-height:0;padding:var(--top) var(--pad) 16px}
+  .xb-head h1{max-width:none!important}.xb-head p{max-width:none;margin-top:.4em;font-weight:400}
+  .xb-after{grid-template-columns:minmax(0,1fr)}
+  .xb-top.is-away .xb-head{opacity:1}
+  .xb-pane{height:34svh;min-height:230px;top:var(--bar-h,68px);z-index:6;border-top:1.5px solid var(--tt-ink);border-bottom:1.5px solid var(--tt-ink);background:var(--tt-sea)}
+  .xb-credit{-webkit-text-stroke:4px var(--tt-paper);paint-order:stroke fill;right:auto;left:8px;bottom:auto;top:0;font-size:.75rem}
+  .xb-tools{right:8px;bottom:8px}
+  .xb-list{border:0;padding:22px var(--pad) 40px;z-index:1}
+  .xb-row{scroll-margin-top:max(34svh,230px)} /* the map above it; the bar is already in html scroll-padding */
+  .xb-row::before{left:calc(var(--pad)*-1)}
+}
+/* the map's dividing line stops at the bar, so it never cuts through the menu */
+@media (min-width:901px){.page-explore-bali .bar:not(.is-open)::before{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xb-head,.xb-mark *,.xb-row::before{transition:none}}
+.xb-mark.is-out{visibility:hidden}
+.is-live .xb-far{padding-top:0}

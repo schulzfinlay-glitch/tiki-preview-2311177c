@@ -1,0 +1,93 @@
+/* The bar: the site menu. Logo and name, six pages, Book. Under 960px the links move into a
+   full-width panel opened by a Menu button. Backing colour and current link are set by js/bar.js. */
+.bar{
+  --bar-h:68px; --bar-bg:var(--tt-haze);
+  position:fixed;top:0;left:0;right:0;z-index:20;height:var(--bar-h);
+  display:flex;align-items:center;gap:clamp(16px,2.4vw,40px);
+  padding:0 var(--pad);padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));
+  color:var(--tt-on-orange); /* a hair darker than ink, so it also holds over an orange section */
+}
+/* backing: the colour of the section underneath, only after the first screen. No shadow. */
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bar-bg);opacity:0;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .2s linear,background-color .25s linear}
+.bar.is-backed::before{opacity:1}
+.bar.is-dark{color:var(--tt-paper)}
+.bar.is-dark :focus-visible{outline-color:var(--tt-paper)}
+
+.bar-mark{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;flex:none}
+.bar-mark img{width:44px;height:44px;border-radius:50%}
+.bar-mark span{font:800 1.02rem/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+
+/* links, desktop: one row, pushed to the right beside Book */
+.bar-panel{flex:1;min-width:0;display:flex;justify-content:flex-end}
+.bar-nav ul{list-style:none;padding:0;display:flex;align-items:center;gap:clamp(4px,1.1vw,18px)}
+.bar-nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 9px;text-decoration:none;white-space:nowrap}
+.bar-nav b{font:600 .95rem/1 var(--tt-font-text);letter-spacing:.015em}
+.bar-nav span,.bar-reach,.bar-nav .bar-more{display:none}
+/* current section: a painted orange stroke under the word */
+.bar-nav a::after{content:"";position:absolute;left:9px;right:9px;bottom:7px;height:3px;background:var(--tt-orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
+.bar-nav a[aria-current]::after{transform:scaleX(1)}
+.bar-nav a[aria-current] b{font-weight:800}
+@media (hover:hover) and (pointer:fine){
+  .bar-nav a:not([aria-current]):hover::after{transform:scaleX(1);background:currentColor;height:1.5px}
+}
+.bar-nav a:focus-visible{outline-offset:-2px}
+
+.bar-book,.bar-toggle{flex:none;min-height:44px;padding:.6em 1.2em}
+.bar.is-dark .bar-book{border-color:var(--tt-orange)}
+.bar.is-dark .bar-book:hover{box-shadow:4px 4px 0 var(--tt-paper)}
+.bar-toggle{display:none}
+
+/* phone and tablet: logo, Book, Menu. The links become a sheet over the page. */
+@media (max-width:959.98px){
+  .bar{gap:10px}
+  .bar-mark{margin-right:auto;position:relative;z-index:1}
+  .bar-book,.bar-toggle{position:relative;z-index:1}
+  .bar-toggle{display:inline-flex;min-width:5.6em}
+  .bar-panel{position:fixed;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+    padding:calc(var(--bar-h) + 6px) max(var(--pad),env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
+    background:var(--tt-paper);color:var(--tt-ink);overflow-y:auto;overscroll-behavior:contain;
+    visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .22s linear,transform .3s var(--ease),visibility 0s .3s}
+  .bar.is-open .bar-panel{visibility:visible;opacity:1;transform:none;transition:opacity .22s linear,transform .3s var(--ease)}
+  .bar.is-open{color:var(--tt-ink)}
+  .bar.is-open::before{opacity:0}
+  .bar.is-open :focus-visible{outline-color:var(--tt-ink)}
+  .bar.is-open .bar-book{border-color:var(--tt-ink)}
+  .bar.is-open .bar-toggle{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-paper)}
+
+  .bar-nav{border-top:2px solid var(--tt-ink)}
+  .bar-nav ul{display:block}
+  .bar-nav li{border-bottom:1px solid var(--tt-line)}
+  .bar-nav a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:0;padding:clamp(9px,1.9vh,17px) 0;white-space:normal}
+  .bar-nav b{white-space:nowrap;font:800 clamp(1.6rem,3.6vh + .3rem,2.35rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.025em}
+  .bar-nav span{display:block;font:500 .84rem/1.25 var(--tt-font-text);text-align:right;opacity:.85}
+  .bar-nav a::after{display:none}
+  .bar-nav .bar-more{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 16px}
+  .bar-more li{border:0}
+  .bar-nav .bar-more a{min-height:48px;padding:0;align-items:center}
+  .bar-nav .bar-more b{font:600 1rem/1 var(--tt-font-text);letter-spacing:0;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--tt-line)}
+  .bar-nav .bar-more span{display:none}
+  .bar-nav .bar-more a[aria-current] b{color:var(--tt-ink);font-weight:800;font-style:normal;text-decoration-color:var(--tt-orange);text-decoration-thickness:3px}
+  .bar-nav a[aria-current] b{color:var(--tt-orange);font-style:italic;font-weight:700}
+  .bar-nav a:focus-visible{outline-offset:2px}
+
+  .bar-reach{display:grid;gap:10px}
+  .bar-hours{font:italic 500 1.05rem/1.2 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;margin-bottom:4px}
+  .bar-reach .btn{width:100%;min-height:50px}
+  .bar-maps{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-paper)}
+  .bar-maps:hover{box-shadow:4px 4px 0 var(--tt-orange)}
+  .bar-wa{text-transform:none;letter-spacing:.01em;font-size:.98rem}
+}
+@media (max-width:759.98px){
+  .bar{--bar-h:60px;gap:8px;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+  .bar-mark span{display:none}
+  .bar-book,.bar-toggle{padding:.6em .95em;font-size:.85rem}
+  .bar-panel{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+}
+@media (min-width:760px) and (max-width:959.98px){
+  .bar-reach{grid-template-columns:1fr 1fr}.bar-hours{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){ .bar::before,.bar-panel,.bar.is-open .bar-panel,.bar-nav a::after{transition:none} .bar-panel{transform:none} }
+
+/* the mint logo keeps its edge on mint ground */
+.bar-mark img{border-radius:50%;box-shadow:0 0 0 1.5px currentColor}

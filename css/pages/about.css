@@ -1,0 +1,16 @@
+/* About us: one photo, one short story. Prefix ab-. */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(26px,5vw,80px);align-items:center}
+.ab-photo img{width:100%;max-height:min(78svh,720px);object-fit:cover;object-position:60% 20%}
+.ab-photo figcaption{margin-top:10px}
+.ab-copy p{margin-top:.9em;max-width:52ch}
+.ab-copy h2{margin-top:clamp(22px,2.4vw,36px)}
+.ab-do{list-style:none;padding:0;margin:10px 0 24px;border-top:2px solid var(--tt-ink)}
+.ab-do a{display:grid;grid-template-columns:minmax(7.4em,.45fr) minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--tt-line);text-decoration:none}
+.ab-do b{font:700 var(--t7)/1.1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;text-decoration:underline var(--tt-orange) 3px;text-underline-offset:.18em}
+.ab-people{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px}
+.ab-people img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:12px}
+.ab-people h3{font:700 var(--t7)/1.1 var(--tt-font-display)}.ab-role{font-weight:700}
+.ab-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab-strip img{width:100%;aspect-ratio:4/3;object-fit:cover}.ab-strip figure:first-child img{object-position:50% 14%}.ab-strip figure:last-child img{object-position:50% 12%}
+@media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab-photo{order:2}.ab-photo img{max-height:none;aspect-ratio:5/4;object-position:60% 10%}.ab-strip img{aspect-ratio:3/4}}
+@media (max-width:480px){.ab-do a{grid-template-columns:minmax(0,1fr)}}

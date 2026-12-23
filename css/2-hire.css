@@ -1,0 +1,16 @@
+/* Board hire (surf page): a shaper's sheet with their own photograph on it and the board's parts named from the margins. */
+.hire{background:var(--tt-sea);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:center;padding:var(--sec) var(--pad)}
+.hire-copy>*+*{margin-top:1.2em}
+.hire-copy p{max-width:34ch}
+.hire-copy .btn{margin-top:32px}
+.hire-sheet{position:relative;margin:0;justify-self:end;width:min(100%,680px);aspect-ratio:1050/1300;background:var(--tt-paper)}
+.hire-sheet img{position:absolute;left:0;top:8.4615%;width:100%;height:83.077%}
+.hire-sheet svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--tt-ink)}
+.hire-sheet path{stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hire-sheet circle{fill:var(--tt-ink);stroke:var(--tt-paper);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hire-sheet figcaption span{position:absolute;top:0;height:5.4%;display:flex;align-items:flex-end;font:italic 500 clamp(1rem,.8rem + .7vw,1.4rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1}
+.hire-sheet figcaption .hire-low{top:auto;bottom:0;align-items:flex-start}
+@media (max-width:860px){
+  .hire{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+  .hire-sheet{justify-self:stretch;width:auto;margin:0 calc(var(--pad)*-1)}
+}

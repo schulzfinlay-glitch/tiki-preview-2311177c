@@ -1,0 +1,83 @@
+/* 4c. Find us: night ground, one big sign to Google Maps, and a drawn chart that swaps for the live map on request. Owner: find agent. */
+.find{background:var(--tt-night);color:var(--tt-paper);display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(40px,6vw,104px);align-items:center;padding:clamp(72px,10vh,128px) var(--pad) clamp(56px,7vh,96px)}
+
+.find-copy{position:relative;z-index:7;background:var(--tt-night);display:flex;flex-direction:column;align-items:flex-start}
+.find-tag{font:600 .8rem/1 var(--tt-font-text);letter-spacing:.16em;text-transform:uppercase;color:var(--tt-mint);margin-bottom:clamp(16px,1.6vw,24px)}
+.find h2{font-size:clamp(2.5rem,1.2rem + 4.2vw,5.25rem);max-width:10ch}
+.find-nb{white-space:nowrap}
+.find .lede{margin-top:clamp(16px,1.6vw,24px);max-width:24ch;color:var(--tt-paper)}
+
+/* the sign: directions first, big; the listing second */
+.find-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:clamp(24px,2.6vw,40px)}
+.find-dir{min-height:68px;padding:.9em 1.7em .9em 1.35em;font-size:clamp(1.05rem,.98rem + .3vw,1.2rem);letter-spacing:.05em;gap:.7em}
+.find-dir svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.find-open{min-height:68px;color:var(--tt-paper);border-color:rgba(244,234,210,.5)}
+.find .btn:focus-visible{outline-color:var(--tt-mint)}
+
+.find-facts{width:100%;max-width:30rem;margin-top:clamp(28px,3vw,44px);border-top:1px solid rgba(244,234,210,.26)}
+.find-facts div{display:grid;grid-template-columns:6.6rem minmax(0,1fr);align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid rgba(244,234,210,.26)}
+.find-facts dt{font:600 .78rem/1.4 var(--tt-font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--tt-mint)}
+.find-facts dd{margin:0;font-size:1.05rem;line-height:1.4}
+.find-addr{display:block;font-size:1rem;color:rgba(244,234,210,.78)}
+.find-facts a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;font-variant-numeric:tabular-nums;text-decoration-color:rgba(244,234,210,.45)}
+.find-facts a:hover{color:var(--tt-mint);text-decoration-color:currentColor}
+.find-facts a:focus-visible{outline-color:var(--tt-mint)}
+.find-fine{margin-top:14px}
+
+/* the chart: a sheet of paper lit on the night ground, ruled like the shaper's sheet in board hire */
+.find-sheet{position:relative;z-index:7;display:grid;grid-template-rows:44px minmax(0,1fr) auto;height:clamp(460px,72vh,680px);background:var(--tt-paper);color:var(--tt-ink);border:1px solid var(--tt-ink);box-shadow:10px 10px 0 rgba(169,221,176,.16);rotate:.6deg}
+.find-rule{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:0 16px;font:600 .75rem/1 var(--tt-font-text);letter-spacing:.16em;text-transform:uppercase}
+.find-rule-top{border-bottom:1px solid var(--tt-line)}
+.find-rule-top span+span{opacity:.72}
+.find-rule-bot{border-top:1px solid var(--tt-ink);padding:10px 10px 10px 16px;min-height:68px}
+.find-coord{font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.find-nts{opacity:.72;margin-right:auto}
+.find-show{min-height:48px;padding:.7em 1.2em;border:2px solid var(--tt-ink);border-radius:var(--tt-radius);background:var(--tt-ink);color:var(--tt-paper);font:700 .92rem/1 var(--tt-font-text);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.find-show:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--tt-orange)}
+.find-show:active{transform:none;box-shadow:none}
+
+.find-chart{position:relative;overflow:hidden;background:color-mix(in srgb,var(--tt-paper) 78%,var(--tt-sand))}
+.find-chart[hidden],.find-live[hidden]{display:none}
+.find-chart>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--tt-ink)}
+.find-chart path{vector-effect:non-scaling-stroke}
+.fc-sea{fill:color-mix(in srgb,var(--tt-mint) 46%,var(--tt-paper));stroke:none}
+.fc-sandfill{fill:var(--tt-sand);stroke:none}
+.fc-swell{stroke-width:1;stroke-dasharray:14 9;opacity:.34}
+.fc-shore{stroke-width:1.75}
+.fc-top{stroke-width:1;stroke-dasharray:2 5;opacity:.6}
+.fc-grid{stroke-width:1;opacity:.1}
+.fc-lead{stroke-width:1.25}
+.fc-pin{position:absolute;left:53%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--tt-orange);border:2px solid var(--tt-ink);box-shadow:0 0 0 7px rgba(232,80,30,.2)}
+.fc-name{position:absolute;right:clamp(16px,5%,40px);top:28%;transform:translateY(-50%);justify-items:end;margin:0;display:grid;gap:4px;white-space:nowrap}
+.fc-name b{font:italic 600 clamp(1.5rem,1.1rem + 1.3vw,2.3rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+.fc-name span{font:600 .75rem/1.2 var(--tt-font-text);letter-spacing:.14em;text-transform:uppercase}
+.fc-l{position:absolute;font:600 .75rem/1 var(--tt-font-text);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.fc-l-sea{left:13%;top:74%;font:italic 500 clamp(1.3rem,1rem + 1vw,1.9rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:.01em;text-transform:none;opacity:.78}
+.fc-l-beach{left:14%;top:21%;transform-origin:0 50%;rotate:var(--fc-tilt,24deg)}
+.fc-north{position:absolute;right:20px;top:16px;display:grid;justify-items:center;gap:2px;font:700 .75rem/1 var(--tt-font-text);letter-spacing:.08em}
+.fc-north svg{width:16px;height:30px;fill:var(--tt-ink);stroke:var(--tt-ink);stroke-width:1.5}
+
+.find-live{position:relative;background:var(--tt-sea)}
+.find-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.find-sheet.is-live{rotate:none}
+.is-live .find-nts{visibility:hidden}
+
+@media (max-width:900px){
+  .find{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:64px}
+  .find h2{max-width:none}
+  .find .lede{max-width:28ch}
+  .find-go{width:100%;flex-direction:column;align-items:stretch;gap:12px}
+  .find-dir{min-height:72px;font-size:1.15rem;justify-content:flex-start}
+  .find-open{min-height:56px;justify-content:flex-start}
+  .find-facts{max-width:none}
+  .find-facts div{grid-template-columns:5.6rem minmax(0,1fr)}
+  .find-sheet{height:clamp(420px,70svh,560px);box-shadow:6px 6px 0 rgba(169,221,176,.16);rotate:none}
+  .find-rule{padding:0 12px;letter-spacing:.12em}
+  .find-rule-bot{flex-wrap:wrap;padding:10px 12px 12px}
+  .find-show{flex:1 1 100%;min-height:52px}
+  .fc-name{right:12px;top:25.5%}
+  .fc-north{right:14px;top:10px}
+  .fc-north svg{height:24px}
+  .fc-l-beach{--fc-tilt:37deg;left:9%;top:15.5%}
+}
+@media (prefers-reduced-motion:reduce){.find-show{transition:none}}

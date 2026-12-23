@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo payment page · Tiki Tani</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body class="bk-page">
+<p class="bk-banner">Demo payment page. No money moves.</p>
+<main class="bk-wrap">
+  <h1>Pay your deposit</h1>
+  <p>This page stands in for the payment provider's secure page while the site is in demo mode. On the live site, a card form from the provider appears here and card details never touch the Tiki Tani site.</p>
+  <div id="slip" aria-live="polite"><p>Finding your booking…</p></div>
+  <div class="bk-actions" id="acts" hidden>
+    <button type="button" class="bk-btn bk-btn-main" data-outcome="PAID">Pay (pretend the card worked)</button>
+    <button type="button" class="bk-btn" data-outcome="FAILED">Fail (pretend the card was declined)</button>
+    <button type="button" class="bk-btn" data-outcome="LEFT">Abandon (go back without paying)</button>
+  </div>
+</main>
+<script type="module">
+import { demo } from './book.backend.js';
+import { settings, coaches } from './book.config.js';
+import { buildConfig, money, baliClock } from './book.rules.js';
+
+const q = new URLSearchParams(location.search);
+const pid = q.get('p') || '', id = q.get('booking') || '';
+const cfg = buildConfig(settings, coaches);
+const slip = document.getElementById('slip'), acts = document.getElementById('acts');
+const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Only ever send the visitor back to a page of this same site, whatever folder it is served from.
+let back = new URL('../', location.href);
+try { const r = new URL(q.get('return'), location.href); if (r.href.startsWith(back.href)) back = r; } catch { /* keep default */ }
+const home = (pay) => { back.searchParams.set('booking', id); if (pay) back.searchParams.set('pay', pay); else back.searchParams.delete('pay'); location.assign(back); };
+
+const r = await demo.status(id);
+if (!r.ok) slip.innerHTML = '<p class="bk-alert" role="alert">This demo payment link does not match a booking in this browser.</p>';
+else {
+  const b = r.booking, s = cfg.services[b.service];
+  const day = new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(b.date + 'T00:00:00Z'));
+  const [h, m] = b.time.split(':').map(Number), when = `${day}, ${h % 12 || 12}${m ? '.' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`;
+  slip.innerHTML = `<dl class="bk-lines">
+    <div><dt>${esc(s.name)}</dt><dd>${esc(when)}</dd></div>
+    ${b.coachName ? `<div><dt>${esc(cfg.areas[b.area].name)}</dt><dd>${esc(b.coachName)}</dd></div>` : ''}
+    <div><dt>Reference</dt><dd>${esc(b.id)}</dd></div>
+    <div class="bk-line-strong"><dt>Deposit</dt><dd>${money(b.deposit)}</dd></div></dl>
+    <p>${b.status === 'held' ? `Place held until ${baliClock(b.holdExpires)} Bali time.` : `This booking is now: ${esc(b.status)}.`}</p>`;
+  acts.hidden = false;
+}
+
+let busy = false;
+acts.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-outcome]');
+  if (!t || busy) return;
+  busy = true; // one tap, one callback
+  const o = t.dataset.outcome;
+  if (o === 'LEFT') return home('left');
+  await demo.hook(pid, o); // what the provider's webhook does on the live server
+  home(o === 'PAID' ? '' : 'failed');
+});
+</script>
+</body>
+</html>

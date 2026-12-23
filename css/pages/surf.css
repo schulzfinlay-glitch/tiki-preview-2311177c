@@ -1,0 +1,40 @@
+/* Surf: the counter. Two coasts to pick from, and everything about the one you picked beside them. Prefix sf-. */
+.sf-coast-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto 1fr;gap:clamp(20px,2.4vw,36px) clamp(28px,4vw,64px);margin-top:clamp(20px,2.4vw,34px)}
+.sf-doors{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sf-door{position:relative;display:block;cursor:pointer;border:2px solid var(--tt-ink);border-radius:var(--tt-radius);overflow:hidden;background:var(--tt-paper)}
+.sf-door input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sf-door img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 62%}
+.sf-door span{display:block;padding:12px 14px 13px;font-size:.95rem;line-height:1.25}
+.sf-door b{display:block;font:800 clamp(1.35rem,1.1rem + .9vw,1.9rem)/1.05 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+.is-live .sf-door:has(input:checked){background:var(--tt-ink);color:var(--tt-paper)}
+.sf-door:has(input:focus-visible){outline:3px solid var(--tt-ink);outline-offset:3px}
+@media (hover:hover){.sf-door:hover b{text-decoration:underline;text-decoration-color:var(--tt-orange);text-decoration-thickness:4px;text-underline-offset:.14em}}
+.sf-water{grid-column:1}
+.sf-water .facts{margin-top:12px}.sf-water p{margin-top:12px}
+.sf-fact+.sf-fact{margin-top:28px}.is-live .sf-fact+.sf-fact{margin-top:0}
+.sf-deal{grid-column:2;grid-row:1;align-self:stretch;padding:clamp(18px,2vw,28px);border:2px solid var(--tt-ink);border-radius:var(--tt-radius);display:flex;flex-direction:column;justify-content:center}
+.sf-price{font-size:1.1rem}
+.sf-price b{white-space:nowrap;font:800 clamp(1.75rem,1.4rem + 1.7vw,2.9rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.025em}
+.sf-deal p+p{margin:10px 0 18px;max-width:44ch}
+.sf-deal .btn{align-self:flex-start}
+.sf-coaches{grid-column:2;grid-row:2/4}
+.coaches-list{list-style:none;padding:0;margin-top:14px;border-top:2px solid var(--tt-ink)}
+.coach{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--tt-line)}
+.coach:has(.coach-photo){grid-template-columns:64px minmax(0,1fr) auto}
+.coach-teaches{grid-column:-3;font:700 var(--t7)/1.12 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1}
+.coach-who{grid-column:-3;margin-top:.15em}
+.coach-book{grid-column:-2;grid-row:1/3;min-height:48px;min-width:6.5em;padding:.6em 1em;border:2px solid var(--tt-ink);border-radius:var(--tt-radius);background:none;font:700 .92rem/1.1 var(--tt-font-text);cursor:pointer}
+.coach-book:hover{background:var(--tt-ink);color:var(--tt-paper)}
+.coach-photo{grid-column:1;grid-row:1/3}.coach-photo img{width:64px;height:72px;object-fit:cover;border-radius:2px}
+.coaches-note{margin-top:12px}
+.sf-last{margin-top:22px}.sf-last a{display:inline-block;padding:11px 0;margin:-11px 0;font-weight:700}
+/* only what belongs to the coast you picked. Without a script, both show. */
+.is-live[data-coast=Canggu] :is([data-for=Uluwatu],.coach:not([data-areas~=canggu])),.is-live[data-coast=Uluwatu] :is([data-for=Canggu],.coach:not([data-areas~=uluwatu])){display:none}
+@media (max-width:860px){
+  .sf-coast-stage{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+  .sf-door img{aspect-ratio:16/8}
+  .sf-door span{padding:10px 12px 11px}
+  .sf-coaches{margin-top:10px}.sf-water{margin-top:14px}
+}
+.sf-deal .btn+.btn,.sf-deal noscript+.btn+noscript .btn{margin-top:10px}.is-live .sf-deal .btn{margin-top:0}
+html:not(.js) .sf-deal .btn{margin-bottom:10px}

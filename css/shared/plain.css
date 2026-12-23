@@ -1,0 +1,23 @@
+/* Inner pages are tools, not posters: a small title, the answer on the first screen, one job. The home page keeps the big show.
+   Shared by every inner page: the head, the plain row list, the fact list. Each page's own tool is in css/pages/. */
+.inner{--h:clamp(1.95rem,1.35rem + 2.3vw,3.5rem);--h2:clamp(1.5rem,1.2rem + 1.2vw,2.25rem);--sec:clamp(44px,5vw,76px);--top:calc(var(--bar-h,68px) + 50px)}
+.inner main h1{font-size:var(--h);line-height:1.02;max-width:20ch}
+.inner main h2{font-size:var(--h2);line-height:1.06}
+.pg{padding:var(--top) var(--pad) var(--sec)}
+.pg-head p{margin-top:.6em;max-width:54ch}
+.pg-more{padding:var(--sec) var(--pad)}
+/* one row, one thing: what it is, a line about it, what to do */
+.rows{list-style:none;padding:0;margin-top:18px;border-top:2px solid currentColor}
+.rows>li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) 13.5em;gap:6px clamp(18px,3vw,48px);align-items:center;padding:15px 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.rows h3{font:700 var(--t7)/1.12 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.015em}
+.rows .btn{width:100%}
+/* label and answer, side by side */
+.facts>div{display:grid;grid-template-columns:minmax(6.2em,.42fr) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.inner .confirm{margin-left:.25em}
+@media (max-width:760px){
+  .rows>li{grid-template-columns:minmax(0,1fr);gap:4px;padding:15px 0 17px}
+  .rows .btn{justify-self:start;width:auto;min-width:13em;margin-top:8px}
+}
+@media (max-width:759.98px){.inner{--top:calc(var(--bar-h,60px) + 46px)}}

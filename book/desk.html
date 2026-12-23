@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bookings desk · Tiki Tani</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body class="bk-page">
+<p class="bk-banner" id="banner" hidden></p>
+<main class="bk-wrap">
+  <h1>Bookings</h1>
+  <p id="sub">Today and the next six days, Bali time. Only paid bookings are real bookings.</p>
+  <form id="gate" hidden novalidate>
+    <div class="bk-field"><label for="pin">Desk PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="pin-msg">
+      <p class="bk-msg" id="pin-msg">The PIN set when the booking sheet was made.</p></div>
+    <div class="bk-actions"><button class="bk-btn bk-btn-main">Open the desk</button></div>
+  </form>
+  <div id="desk" hidden>
+    <div class="bk-tools"><span id="stamp" role="status"></span><button type="button" class="bk-btn" id="refresh">Refresh</button></div>
+    <p class="bk-alert" id="err" role="alert" hidden></p>
+    <div id="list"></div>
+  </div>
+</main>
+<script type="module">
+import { backend } from './book.backend.js';
+import { buildConfig, money, LEVEL_NAMES, baliClock, baliDate, addDays } from './book.rules.js';
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const live = backend.mode === 'live';
+let cfg = null, pin = live ? sessionStorage.getItem('tt-desk-pin') || '' : 'demo', rows = [];
+
+const LABEL = { held: 'Paying now', paid: 'Paid', arrived: 'Arrived', cancelled: 'Cancelled', expired: 'Not paid', 'refund-due': 'Refund due' };
+const ERR = { offline: 'No connection. Showing the last list. Try again when you are online.', 'bad-pin': 'That PIN is not right.', locked: 'Too many wrong PINs. Wait 15 minutes.', 'not-paid': 'Only a paid booking can be marked arrived.' };
+const niceDate = (d) => new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z'));
+const qty = (s, b) => (s.unit === 'table' ? `${b.qty} ${b.qty == 1 ? 'person' : 'people'}, ${b.units} ${b.units == 1 ? 'table' : 'tables'}` : s.unit === 'board' ? `${b.qty} ${b.qty == 1 ? 'board' : 'boards'}` : `${b.qty} ${b.qty == 1 ? 'person' : 'people'}`);
+
+function showErr(code) { $('err').hidden = !code; $('err').textContent = code ? ERR[code] || 'That did not work. Try again.' : ''; }
+
+async function load() {
+  if (!cfg) { const c = await backend.config(); if (!c.ok) return showErr(c.error); cfg = buildConfig(c.settings, c.coaches); }
+  const r = await backend.deskList(pin, '', 7);
+  if (!r.ok) {
+    if (r.error === 'bad-pin' || r.error === 'locked') { sessionStorage.removeItem('tt-desk-pin'); pin = ''; gate(r.error); return; }
+    return showErr(r.error);
+  }
+  showErr(''); rows = r.bookings;
+  $('gate').hidden = true; $('desk').hidden = false;
+  $('stamp').textContent = 'Updated ' + baliClock(r.now) + ' Bali time';
+  draw(r.from, r.now);
+}
+
+function draw(from, now) {
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(from, i), list = rows.filter((b) => b.date === d);
+    const real = list.filter((b) => b.status === 'paid' || b.status === 'arrived').length;
+    html += `<section aria-labelledby="d${i}"><h2 id="d${i}">${i === 0 ? 'Today, ' : ''}${esc(niceDate(d))}${real ? ` · ${real} booked` : ''}</h2>`;
+    if (!list.length) html += '<p class="bk-empty">Nothing booked.</p>';
+    for (const b of list) {
+      const s = cfg.services[b.service] || { name: b.service, unit: 'person' };
+      const lapsed = b.status === 'held' && Number(b.holdExpires) <= now;
+      const status = lapsed ? 'expired' : b.status;
+      const off = ['cancelled', 'expired'].includes(status);
+      const phone = String(b.phone || '').replace(/\D/g, '');
+      const first = String(b.name || '').split(/\s+/)[0];
+      const msg = `Hi ${first}, this is Tiki Tani about your booking ${b.id}: ${s.name}, ${niceDate(b.date)} at ${b.time}.`;
+      html += `<article class="bk-row${off ? ' bk-row-off' : ''}" data-id="${esc(b.id)}">
+        <div class="bk-row-top"><span class="bk-row-time">${esc(b.time)} · ${esc(s.name)}</span><span class="bk-status bk-status-${status}">${LABEL[status] || esc(status)}</span></div>
+        <p class="bk-row-name">${esc(b.name)}</p>
+        ${b.coachName ? `<p class="bk-row-meta"><b>${esc((cfg.areas[b.area] || {}).name || b.area)} with ${esc(b.coachName)}</b> · ${esc(LEVEL_NAMES[b.level] || '')}</p>` : ''}
+        <p class="bk-row-meta">${esc(qty(s, b))} · ${esc(b.id)}</p>
+        <p class="bk-row-meta">${status === 'held' ? `Place held until ${baliClock(Number(b.holdExpires))}. Not booked until the deposit is paid.`
+          : status === 'paid' || status === 'arrived' ? `Deposit paid ${money(b.deposit)}. ${Number(b.total) ? 'Still to pay at the beach: ' + money(b.balance) + '.' : 'Take the deposit off their bill.'}`
+          : status === 'refund-due' ? `They paid ${money(b.deposit)} after the place was gone. Refund it from the payment dashboard.` : esc(b.note || '')}</p>
+        ${b.note && ['paid', 'arrived', 'cancelled'].includes(status) && status !== 'cancelled' ? `<p class="bk-row-meta">${esc(b.note)}</p>` : ''}
+        <div class="bk-row-acts">
+          <a class="bk-btn" href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp ${esc(first)}</a>
+          ${status === 'paid' ? `<button type="button" class="bk-btn bk-btn-main" data-act="arrive">Mark arrived</button>` : ''}
+          ${['paid', 'held', 'arrived'].includes(status) ? `<button type="button" class="bk-btn" data-act="cancel">Cancel</button>` : ''}
+        </div></article>`;
+    }
+    html += '</section>';
+  }
+  $('list').innerHTML = html;
+}
+
+$('list').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-act]');
+  if (!t || t.getAttribute('aria-disabled')) return;
+  const id = t.closest('[data-id]').dataset.id, b = rows.find((x) => x.id === id);
+  if (t.dataset.act === 'cancel') {
+    const paid = b.status === 'paid' || b.status === 'arrived';
+    if (!confirm(`Cancel ${b.name}'s booking at ${b.time}?${paid ? ' The deposit is not refunded automatically. If you owe it back, refund it from the payment dashboard.' : ''}`)) return;
+  }
+  t.setAttribute('aria-disabled', 'true');
+  const r = t.dataset.act === 'cancel' ? await backend.deskCancel(pin, id) : await backend.deskArrive(pin, id);
+  if (!r.ok) { t.removeAttribute('aria-disabled'); return showErr(r.error); }
+  await load();
+  const again = document.querySelector(`[data-id="${CSS.escape(id)}"] .bk-btn`);
+  if (again) again.focus();
+});
+
+function gate(err) {
+  $('desk').hidden = true; $('gate').hidden = false;
+  const m = $('pin-msg');
+  m.textContent = err ? ERR[err] || 'Could not check the PIN. Try again.' : 'The PIN set when the booking sheet was made.';
+  m.classList.toggle('bk-msg-bad', !!err);
+  if (err) $('pin').setAttribute('aria-invalid', 'true'); else $('pin').removeAttribute('aria-invalid');
+  $('pin').focus();
+}
+$('gate').addEventListener('submit', (e) => {
+  e.preventDefault();
+  pin = $('pin').value.trim();
+  if (!pin) return gate('bad-pin');
+  sessionStorage.setItem('tt-desk-pin', pin); $('pin').value = '';
+  load();
+});
+$('refresh').addEventListener('click', load);
+
+if (!live) { $('banner').hidden = false; $('banner').textContent = 'Demo desk. It shows bookings made in this browser only.'; }
+if (pin) load(); else gate('');
+setInterval(() => { if (pin && !document.hidden) load(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (pin && !document.hidden) load(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* 3. Siang: midday in the shade. Dark volcanic sand, sand-coloured type, mint chapter word.
+   Top edge: the sea grey of the section above ends on a hard, slightly tilted line, the way a roof's shadow falls on sand. */
+.siang{--shade:clamp(30px,5vw,84px);background:var(--tt-dark);color:var(--tt-sand);padding:calc(var(--shade) + clamp(28px,3.2vw,56px)) 0 clamp(44px,3.8vw,68px);overflow-x:clip}
+.siang::before{content:"";position:absolute;left:0;right:0;top:-1px;height:var(--shade);background:var(--tt-sea);clip-path:polygon(0 0,100% 0,100% 1px,0 100%)}
+.siang-grid{display:grid;grid-template-columns:minmax(0,1fr) 47vw;padding-right:11.5vw;align-items:start;padding-left:var(--pad)}
+.siang-copy{position:relative;z-index:7;padding:2vw 3.4vw 0 0}
+.siang .chapter{padding:0;margin-bottom:clamp(24px,2.6vw,44px)}
+.siang .chapter-word{color:var(--tt-mint)}
+.siang .chapter-gloss{color:var(--tt-sand)}
+.siang h2{font-size:clamp(2.1rem,1rem + 2.9vw,4rem);max-width:10.5em}
+.siang .lede{margin:clamp(16px,1.6vw,26px) 0 clamp(20px,2vw,32px);max-width:27ch}
+
+.siang-photos{position:relative;margin-bottom:8.4vw}
+/* closer on the two faces than the same photograph on Bar and grill and About */
+.ph-table{overflow:hidden;aspect-ratio:1080/840;border-radius:2px}
+.ph-table img{width:134%;max-width:none;height:134%;margin:-19% 0 0 -3%;object-fit:cover;border-radius:0}
+/* the corn cart: a paper print laid over the foot of the big photo, clear of both faces, their caption on the border */
+.siang .ph-corn{position:absolute;left:-5%;bottom:-8vw;width:33%;padding:10px 10px 0;background:var(--tt-paper);color:var(--tt-ink);rotate:-4deg;box-shadow:0 18px 40px rgba(0,0,0,.45);border-radius:2px;z-index:1}
+.ph-corn img{aspect-ratio:1/1;object-fit:cover;border-radius:0}
+.ph-corn figcaption{margin:0;padding:.6em .2em .7em;font-size:clamp(1.05rem,.9rem + .5vw,1.4rem)}
+/* the board, stuck in the sand to the right of the frame; it waits there until the copy has gone, then steps out to the sun */
+.siang-slot2{position:absolute;right:-1vw;width:13vw;bottom:0;height:14vw}
+.siang-slot{position:absolute;right:-12.5vw;bottom:12%;width:13vw;height:52vh;max-height:92%}
+
+@media (max-width:899px){
+  .siang{padding-bottom:36px}
+  .siang-grid{display:flex;flex-direction:column;padding-right:0}
+  .siang-grid>*,.siang-copy>*{position:relative;z-index:7}
+  .siang-photos{z-index:auto}
+  .siang-copy{display:contents}
+  .siang .chapter{order:1;margin:0;position:relative;z-index:7}
+  .siang-photos{order:2;margin:-.3em 0 24vw 8vw}
+  .siang h2{order:3;margin-right:var(--pad)}
+  .siang .lede{order:4;margin:14px 26vw 20px 0}
+  .siang .lead-act{order:5;margin-right:var(--pad)}
+  .siang .ph-corn{left:-3vw;bottom:-20.5vw;width:42%;padding:7px 7px 0}
+  .siang .ph-corn figcaption{font-size:min(1rem,3.9vw);white-space:nowrap}
+  .siang-slot2{right:-7vw;width:28vw;height:230px}
+  .siang-slot{right:-3%;bottom:auto;top:66%;width:28%;height:32vh;max-height:none}
+}

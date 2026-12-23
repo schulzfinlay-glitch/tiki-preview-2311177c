@@ -1,0 +1,35 @@
+/* Bar and grill: a menu board and a booking card. Prefix gr-. */
+.gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:clamp(28px,4.4vw,72px);align-items:start}
+.gr h1{max-width:13ch}
+.gr-open{margin-top:.7em}
+.gr-board h2{margin-top:clamp(26px,3.4vw,48px);font-style:italic;font-weight:500;color:var(--tt-mint)}
+.gr-board ul{list-style:none;padding:0;margin:12px 0 0;border-top:2px solid var(--tt-paper)}
+.gr-board li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px dashed rgba(244,234,210,.45)}
+.gr-dish{font:700 clamp(1.3rem,1.05rem + .9vw,1.85rem)/1.15 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.015em}
+.gr-dish small{display:inline-block;font:500 1rem/1.3 var(--tt-font-text);letter-spacing:0;margin-left:.4em}
+.gr-price{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.gr-group+.gr-group{margin-top:26px}.gr-checked{margin-top:12px}
+.gr-board .btn{margin-top:22px}
+.gr-card{color:var(--tt-ink);padding:clamp(20px,2.4vw,36px);border-radius:var(--tt-radius)}
+.gr-card :focus-visible{outline-color:var(--tt-ink)}
+.gr-card .facts{margin-top:14px;border-bottom:1px solid rgba(20,36,27,.28)}
+.gr-card>.btn{width:100%;border-color:var(--tt-ink)}.gr-card>.btn:hover{box-shadow:4px 4px 0 var(--tt-ink)}
+.gr-sun{margin:16px 0 18px}
+.gr-set{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-weight:700}
+.gr-set b{font:800 clamp(1.7rem,1.3rem + 1.4vw,2.5rem)/1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+[data-sunset]:not(.is-on) .gr-set{display:none}
+.gr-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0}
+.gr-days button{min-height:54px;padding:4px 0;border:2px solid var(--tt-ink);margin-left:-2px;background:none;cursor:pointer;font-weight:600;font-size:.86rem;line-height:1.2}
+.gr-days button:first-child{margin-left:0}
+.gr-days button>*{display:block}
+.gr-days button:hover{background:rgba(20,36,27,.1)}
+.gr-days button[aria-pressed=true]{background:var(--tt-ink);color:var(--tt-paper)}
+.gr-days button:focus-visible{position:relative;z-index:1}
+.gr-say{font-size:1rem}
+.gr-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr-pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gr-pics img:first-child{object-position:50% 0}
+.gr-pics img:last-child{object-position:50% 20%}
+@media (max-width:860px){.gr{grid-template-columns:minmax(0,1fr);gap:30px;padding-bottom:36px}.gr h1{max-width:none}
+  .gr-board h2{margin-top:20px}.gr-board li{padding:11px 0}.gr-pics img{aspect-ratio:3/4}}
+.gr-tbc{margin:12px 0 16px}

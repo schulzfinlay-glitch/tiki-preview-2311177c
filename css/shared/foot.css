@@ -1,0 +1,18 @@
+/* Footer, every page: the pages, how to reach them, and the thank-you as the last big thing. */
+.foot{background:var(--tt-night);color:var(--tt-paper);padding:clamp(44px,6vw,88px) 0 calc(clamp(24px,3vw,40px) + env(safe-area-inset-bottom));overflow:clip;position:relative}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:28px clamp(28px,5vw,88px);align-items:start;padding:0 var(--pad);position:relative;z-index:7}
+.foot-line{font:italic 500 clamp(1.5rem,1rem + 1.7vw,2.6rem)/1.08 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;max-width:9ch}
+.foot-nav ul{list-style:none;padding:0;columns:2;column-gap:clamp(20px,3vw,48px)}
+.foot-nav li{break-inside:avoid}
+.foot-nav a,.foot-reach a,.foot-reach span{display:flex;align-items:center;min-height:44px;font-style:normal;text-decoration-color:rgba(244,234,210,.35)}
+.foot-nav a{text-decoration:none;font-weight:600}
+.foot-nav a:hover,.foot-nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--tt-orange);text-decoration-thickness:2px}
+.foot-reach{font-style:normal}
+.foot-reach a:hover{color:var(--tt-mint);text-decoration-color:currentColor}
+.foot :focus-visible{outline-color:var(--tt-mint)}
+.foot-word{font-family:var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-style:italic;font-weight:500;font-size:calc((100vw - 2*var(--pad))*.219);line-height:.94;letter-spacing:-.045em;white-space:nowrap;text-align:center;color:var(--tt-mint);transform:translateX(-1.9vw);margin-top:clamp(20px,3vw,48px)}
+.foot-base{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,2.4vw,36px) var(--pad) 0;position:relative;z-index:7}
+.foot-logo{width:56px;height:56px;border-radius:50%}
+.foot-fine{opacity:.78}
+@media (max-width:900px){.foot-top{grid-template-columns:1fr}.foot-line{max-width:none}}
+@media (max-width:900px) and (min-width:600px){.foot-top{grid-template-columns:1fr 1fr}.foot-line{grid-column:1/-1}}

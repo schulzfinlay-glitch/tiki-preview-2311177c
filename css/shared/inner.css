@@ -1,0 +1,41 @@
+/* Inner pages: the pieces every page shares. No 3D board here: photographs, paper and big type carry it.
+   Page styles live in css/pages/<slug>.css. Class prefix per page, so nothing leaks. */
+.inner{--edge:1px solid var(--tt-line);--edge-night:1px solid rgba(244,234,210,.26);
+  /* one type scale for every page. t1: a page's one shout. t2: poster lines. t3: h2 (site.css). t4: h1, and h2 beside a picture.
+     t5: h1 under the big word or on a map. t6: large h3. t7: small h3. */
+  --t1:clamp(2.9rem,1.4rem + 6.2vw,7.2rem);--t2:clamp(2.7rem,1.2rem + 4.8vw,6rem);--t3:clamp(2.1rem,1.2rem + 4.2vw,5rem);--t4:clamp(2.1rem,1.2rem + 3.1vw,4.1rem);
+  --t5:clamp(1.9rem,1.2rem + 1.9vw,3rem);--t6:clamp(1.7rem,1.2rem + 1.6vw,2.7rem);--t7:clamp(1.35rem,1.15rem + .5vw,1.65rem);
+  /* one space above and below every section */
+  --sec:clamp(72px,8vw,128px)}
+.inner h1{font-size:var(--t4);line-height:1.02;text-wrap-style:balance}
+.inner h3{text-wrap-style:balance}
+.inner p,.inner dd{text-wrap-style:pretty}
+.inner main{outline:none}
+/* breadcrumb: sits just under the bar, over the first section */
+.crumbs{position:absolute;z-index:8;top:calc(var(--bar-h,68px) + 2px);left:0;right:0;padding:0 var(--pad);pointer-events:none}
+.crumbs ol{list-style:none;padding:0;display:flex;flex-wrap:wrap}
+.crumbs li{display:flex;align-items:center;font-size:.86rem;font-weight:600;min-height:44px}
+.crumbs li+li::before{content:"/";margin:0 .6em;opacity:.55}
+.crumbs a{display:flex;align-items:center;min-height:44px;pointer-events:auto;text-decoration-color:var(--tt-line)}
+.crumbs-paper .crumbs :focus-visible{outline-color:var(--tt-paper)}
+.crumbs-paper .crumbs{color:var(--tt-paper)} /* body class for a page that opens on a dark photo: set bodyClass */
+/* page opening: the page's Indonesian word, its meaning, the h1. Compose around it per page. */
+/* the phone's Georgia at Fraunces' width, until Fraunces arrives: the word keeps to one line and the page below stays put */
+@font-face{font-family:"Word wait";src:local("Georgia Italic"),local("Georgia-Italic");font-style:italic;size-adjust:84%}
+.open-word{overflow-wrap:break-word;font-family:"Fraunces","Word wait",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-style:italic;font-weight:500;font-size:clamp(4rem,2rem + 11vw,13rem);line-height:.82;letter-spacing:-.035em;color:var(--tt-orange-word)}
+:where([data-theme],.night,.dusk) .open-word{color:var(--tt-orange)}
+.open-gloss{font:600 .84rem/1.3 var(--tt-font-text);letter-spacing:.04em}
+.night{background:var(--tt-night);color:var(--tt-paper)}
+.dusk{background:var(--tt-dark);color:var(--tt-paper)}
+.paper{background:var(--tt-paper)}.sand{background:var(--tt-sand)}.sea{background:var(--tt-sea)}.mint{background:var(--tt-mint)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.air{padding-top:var(--sec);padding-bottom:var(--sec)}
+.act{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+/* a link in running text thickens its line under the pointer */
+@media (hover:hover) and (pointer:fine){.inner main :is(p,dd,li,nav) a:not(.btn):hover{text-decoration-thickness:2px}.inner main :is(.sf-link,.tr-ig,.cm-text,.ct-ask):hover{text-decoration-thickness:4px}}
+/* on a phone the main buttons run edge to edge, on every page */
+@media (max-width:520px){.inner main .btn-lg{width:100%}}
+.body{max-width:60ch}.body>*+*{margin-top:1em}
+/* a fact Tiki Tani still has to give us. Always visible, never a guess. */
+.confirm{display:inline-block;font:700 .75rem/1 var(--tt-font-text);letter-spacing:.02em;padding:.42em .6em .45em;border:1.5px dashed currentColor;border-radius:2px;vertical-align:middle;white-space:nowrap}
+.night :focus-visible,.dusk :focus-visible{outline-color:var(--tt-mint)}

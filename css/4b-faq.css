@@ -1,0 +1,61 @@
+/* 4b. Good questions. Night ground, paper text. One plain list of typeset rows (native details), like the booking rows that follow. */
+.faq{background:var(--tt-night);color:var(--tt-paper);padding:clamp(72px,11vh,136px) 0 clamp(56px,8vh,104px)}
+.faq-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:16px clamp(24px,5vw,96px);padding:0 var(--pad);margin-bottom:clamp(32px,4.4vw,64px);position:relative;z-index:7}
+.faq-head h2{font-size:clamp(2.5rem,1.1rem + 5.2vw,6rem)}
+.faq-head .lede{max-width:28ch;padding-bottom:.35em}
+
+/* rows sit in front of the board canvas, on their own opaque ground */
+.faq-list{position:relative;z-index:7;background:var(--tt-night);border-top:1px solid rgba(244,234,210,.26)}
+.faq-item{border-bottom:1px solid rgba(244,234,210,.26)}
+.faq-item summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(16px,3vw,48px);min-height:clamp(72px,7.4vw,112px);padding:clamp(18px,1.9vw,28px) var(--pad);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-q{font-family:var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-size:clamp(1.5rem,.95rem + 2.3vw,3.1rem);line-height:1.05;letter-spacing:-.022em;text-wrap:balance;transition:transform .16s var(--ease),color .16s var(--ease)}
+/* the cue: a drawn plus that loses its upright when the row is open */
+.faq-mark{position:relative;width:clamp(22px,2.2vw,32px);aspect-ratio:1;color:var(--tt-orange)}
+.faq-mark::before,.faq-mark::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:currentColor;transition:transform .22s var(--ease)}
+.faq-mark::after{transform:rotate(90deg)}
+.faq-item[open] .faq-mark::after{transform:rotate(0)}
+.faq-item[open] .faq-q{color:var(--tt-mint)}
+.faq-item summary:focus-visible{outline:3px solid var(--tt-mint);outline-offset:-6px}
+@media (hover:hover) and (pointer:fine){
+  .faq-item summary:hover .faq-q{color:var(--tt-mint);transform:translateX(clamp(8px,1vw,16px))}
+}
+
+/* the answer hangs from a second column on wide screens, so questions read down the left edge */
+.faq-a{padding:0 var(--pad) clamp(24px,2.6vw,40px);margin-left:calc((100% - 2 * var(--pad)) * .42);max-width:calc(46ch + var(--pad) + (100% - 2 * var(--pad)) * .42);font-size:clamp(1.06rem,1rem + .32vw,1.28rem);line-height:1.5}
+.faq-a p{max-width:46ch}
+.faq-a a{text-decoration-color:rgba(244,234,210,.45);font-variant-numeric:tabular-nums}
+.faq-a a:hover{color:var(--tt-mint);text-decoration-color:currentColor}
+.faq-a a:focus-visible,.faq-end a:focus-visible{outline-color:var(--tt-mint)}
+/* draft state: the same dashed sample tag as the booking panel, on night */
+.faq-tag{display:inline-block;margin:0 0 12px;padding:3px 8px;border:1px dashed var(--tt-mint);border-radius:var(--tt-radius);color:var(--tt-mint);font:700 .78rem/1.5 var(--tt-font-text);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.faq-wa{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:600;color:var(--tt-mint);white-space:nowrap}
+.faq-a p:has(.faq-wa){display:flex;flex-direction:column;align-items:flex-start}
+
+.faq-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px clamp(24px,4vw,64px);padding:clamp(32px,4vw,56px) var(--pad) 0;position:relative;z-index:7}
+.faq-end-line{font:italic 500 clamp(1.5rem,1.1rem + 1.6vw,2.6rem)/1.1 var(--tt-font-display);font-variation-settings:"SOFT" 100,"WONK" 1}
+.faq-act{display:flex;flex-wrap:wrap;gap:12px}
+
+/* smooth open where the browser can do it for free */
+@media (prefers-reduced-motion:no-preference){
+  @supports (interpolate-size:allow-keywords){
+    .faq{interpolate-size:allow-keywords}
+    .faq-item::details-content{block-size:0;overflow:clip;transition:block-size .32s var(--ease),content-visibility .32s allow-discrete}
+    .faq-item[open]::details-content{block-size:auto}
+  }
+}
+@media (max-width:820px){
+  .faq-head{grid-template-columns:1fr}
+  .faq-head .lede{max-width:30ch;padding-bottom:0}
+  .faq-item summary{min-height:64px;padding:18px var(--pad)}
+  .faq-q{font-size:clamp(1.45rem,6.4vw,2rem);text-wrap:pretty}
+  .faq-mark{width:20px}
+  .faq-a{margin-left:0;max-width:none;padding-bottom:24px;font-size:1.06rem}
+  .faq-end{flex-direction:column;align-items:flex-start}
+  .faq-act{width:100%}
+  .faq-act .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){.faq-q,.faq-mark::before,.faq-mark::after{transition:none}.faq-item summary:hover .faq-q{transform:none}}
+/* inline links in answers: a full-height target without moving the line */
+.faq-a p a:not(.faq-wa){display:inline-block;padding:11px 0;margin:-11px 0}
+@media (min-width:1100px){.faq-a{font-size:1.3rem}.faq-a p{max-width:40ch}}

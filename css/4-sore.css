@@ -1,0 +1,38 @@
+/* 4. Sore: sunset, the peak. Their photograph edge to edge, the board a black shape held against the sun,
+   the line passing in front of it, then the light goes and the page is at night. */
+.sore{background:var(--tt-night);color:var(--tt-paper);padding-bottom:clamp(40px,7vh,80px);overflow-x:clip}
+.sore-sky{position:absolute;inset:0;display:block}
+.sore-sky img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+/* the light going: only the foot of the photograph, where the beach is already dark */
+.sore-sky::after{content:"";position:absolute;inset:auto 0 -1px 0;height:32%;background:linear-gradient(to bottom,rgba(15,27,21,0),rgba(15,27,21,.55) 45%,var(--tt-night) 96%)}
+/* the board holds here while the words go by */
+.sore-hold{position:absolute;inset:0;pointer-events:none}
+.sore-slot{position:sticky;top:8vh;height:84vh;width:clamp(150px,17vw,280px);margin:0 auto}
+.sore .chapter{position:relative;isolation:isolate;width:max-content;padding-top:clamp(64px,8vh,100px);margin-bottom:0}
+.sore .chapter-word{color:var(--tt-paper);font-size:clamp(4rem,2rem + 9vw,11rem)}
+/* shade only under the words, the way a cloud would sit: never over the whole frame */
+.sore .chapter::before,.sore-line span::before{content:"";position:absolute;z-index:-1;inset:-.16em -.28em -.2em;background:radial-gradient(ellipse closest-side,rgba(46,8,0,.36) 0 58%,rgba(46,8,0,0));filter:blur(.1em)}
+.sore .chapter::before{inset:auto -3em -2.2em 0;height:9em;background:radial-gradient(ellipse closest-side,rgba(46,8,0,.3) 0 40%,rgba(46,8,0,0));filter:blur(10px)}
+.sore .chapter-gloss{text-shadow:0 0 12px rgba(46,8,0,.8),0 0 4px rgba(46,8,0,.7)}
+.sore :focus-visible{outline:3px solid var(--tt-paper);outline-offset:3px;box-shadow:0 0 0 3px var(--tt-ink)}
+.sore-line{position:relative;z-index:7;margin-top:3vh;padding:0 var(--pad);font-size:clamp(min(4.4rem,18.5vw),12.6vw,17rem);line-height:.86;letter-spacing:-.035em;text-wrap:nowrap}
+.sore-line span{overflow-wrap:break-word;position:relative;display:block;width:max-content;max-width:100%}
+.sore-line span:nth-child(2){margin:.16em 0 0 auto}
+.sore-line span:nth-child(3){margin:.16em 0 0 7vw}
+.sore-end{position:relative;z-index:7;width:max-content;margin:clamp(20px,3vh,40px) var(--pad) 0 auto}
+/* Phone and upright tablet: its own tall crop. Everything is measured in widths so the words keep clear of the sun:
+   two lines above it, the name below it, the board standing right of centre with the sun at its rail. */
+@media (max-aspect-ratio:4/5){
+  .sore{padding-bottom:9vw}
+  .sore-sky{overflow:hidden}
+  .sore-sky img{height:284vw;max-height:none;margin-top:-10vw;object-position:50% 0}
+  .sore-sky::after{height:38%}
+  .sore-slot{width:36vw;margin:0 0 0 40vw}
+  .sore .chapter{flex-direction:column;align-items:flex-start;gap:2.6vw;padding-top:16vw}
+  .sore .chapter-word{font-size:19vw}
+  .sore-line{text-wrap:wrap;font-size:19.5vw;margin-top:5vw}
+  .sore-line span:nth-child(2){margin-top:.12em}
+  .sore-line span:nth-child(3){margin:1.7em 0 0 0}
+  .sore-end{margin:22vw var(--pad) 0}
+  .sore-end .lead-on{max-width:9.6em}
+}

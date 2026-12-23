@@ -1,0 +1,78 @@
+/* 1. Pagi: surf. Wet sand (the foot of the hero photo) settles into sea grey, the ground colour of the kid's photo,
+   so that print loses its top edge into the page. The word is set across the print like a magazine cover. */
+.pagi{
+  background:linear-gradient(var(--tt-wet-sand) 0,var(--tt-sea) clamp(26px,4.2vw,68px));
+  color:var(--tt-ink);
+  padding:clamp(40px,4.4vw,72px) 0 clamp(48px,4.4vw,80px);
+  overflow-x:clip;
+}
+.pagi .chapter-word{color:#C93C0E} /* it starts on the last of the wet sand, so a shade deeper again: 3:1 */
+.pagi-page{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:auto 1fr;
+  column-gap:clamp(12px,1.7vw,24px);
+  padding-right:var(--pad);
+  max-width:1680px;
+}
+/* the word sits on the blurred sea to the left of his face */
+.pagi-chapter{
+  grid-column:1 / 9;grid-row:1;
+  position:relative;z-index:2;
+  margin-bottom:-.42em;font-size:clamp(4rem,2rem + 11vw,13rem); /* em = the word, so the overlap scales with it */
+  padding-left:var(--pad);
+}
+.pagi-chapter{align-items:flex-start}
+.pagi-chapter .chapter-gloss{font-size:.8rem;padding-top:.4em}
+
+/* lead print: bleeds off the left edge, top edge dissolved into the sea ground */
+.pagi-kid{grid-column:1 / 8;grid-row:2;margin:0;max-width:1050px}
+.pagi-kid img{
+  border-radius:0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 15%),radial-gradient(42% 50% at 100% 0,transparent 0,transparent 30%,#000 100%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 15%),radial-gradient(42% 50% at 100% 0,transparent 0,transparent 30%,#000 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+
+/* copy: in front of the passing board */
+.pagi-copy{
+  grid-column:8 / 13;grid-row:1 / 3;
+  position:relative;z-index:7;
+  padding:clamp(56px,6vw,116px) 7.5vw 0 clamp(4px,1.2vw,20px);
+}
+.pagi-copy h2{font-size:clamp(2.1rem,1rem + 3.1vw,4.2rem);margin-bottom:.42em}
+.pagi-turn{display:block;margin-left:-.05em;font-style:italic;font-weight:500}
+.pagi-copy .lede{max-width:25ch;margin-bottom:1.4em}
+
+/* second print: small, laid over the corner of the first, a few degrees off square */
+.pagi-coach{
+  grid-column:7 / 10;grid-row:2;
+  position:relative;z-index:3;align-self:end;justify-self:start;
+  width:clamp(160px,15.4vw,270px);margin:0 0 -3vw -4.4vw;
+  padding:9px 9px 0;background:var(--tt-paper);
+  box-shadow:0 1px 2px rgba(20,36,27,.18),0 18px 34px -18px rgba(20,36,27,.5);
+  rotate:3.2deg;
+}
+.pagi-coach img{border-radius:0}
+.pagi-coach figcaption{margin:0;padding:.65em .2em .75em;font-size:clamp(1rem,.9rem + .3vw,1.25rem);line-height:1.2}
+/* the reveal owns transform; rotation uses the separate rotate property so both hold */
+
+/* the board leans in the right margin */
+.pagi-slot{position:absolute;right:-2.6vw;top:26%;width:11vw;height:56vh}
+
+/* narrow: the small print moves to the other foot of the big one, away from the button and the link */
+@media (max-width:1180px){.pagi-coach{grid-column:1 / 5;margin-left:var(--pad);rotate:-3.2deg}}
+
+/* phone: its own page. The print bleeds off the left with a sea margin on the right for the board. */
+@media (max-width:760px){
+  .pagi{padding:14px 0 36px}
+  .pagi-page{display:block;padding-right:0}
+  .pagi-chapter{margin-bottom:-.3em}
+  .pagi-kid{margin-right:26px;overflow:hidden}
+  .pagi-kid img{width:112%;max-width:none;margin-left:-12%}
+  .pagi-copy{padding:26px var(--pad) 0}
+  .pagi-copy h2{font-size:clamp(2.2rem,10.6vw,3rem)}
+  .pagi-copy .lede{max-width:27ch;margin-bottom:1.1em}
+  .pagi-coach{display:none}
+  .pagi-slot{right:-6vw;top:auto;bottom:22%;width:26vw;height:30vh}
+}
